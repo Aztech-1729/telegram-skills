@@ -9,7 +9,7 @@
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <telegrambots.version>10.3.0</telegrambots.version>
+    <telegrambots.version>10.4.0</telegrambots.version>
   </properties>
   <dependencies>
     <dependency>
@@ -44,7 +44,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
-        <version>3.6.4</version>
+        <version>3.7.0</version>
       </plugin>
     </plugins>
   </build>
