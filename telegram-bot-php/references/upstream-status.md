@@ -1,6 +1,6 @@
 # Upstream observations
 
-Generated from the source check at **2026-11-21T12:56:15Z**.
+Generated from the source check at **2026-11-28T13:29:43Z**.
 
 12 tracked sources; 0 unavailable; 2 changed sources await content review.
 
@@ -11,7 +11,7 @@ Read [the source register](sources.md) for the editorial review and framework ba
 | Official feed | Observed versions |
 | --- | --- |
 | [https://api.github.com/repos/irazasyed/telegram-bot-sdk/releases?per_page=10](https://api.github.com/repos/irazasyed/telegram-bot-sdk/releases?per_page=10) | v3.16.0, v3.15.0, v3.14.0, v3.13.0, v3.12.0 |
-| [https://api.github.com/repos/php-telegram-bot/core/releases?per_page=10](https://api.github.com/repos/php-telegram-bot/core/releases?per_page=10) | 0.84.0, 0.83.1, 0.83.0, 0.82.0, 0.81.0 |
+| [https://api.github.com/repos/php-telegram-bot/core/releases?per_page=10](https://api.github.com/repos/php-telegram-bot/core/releases?per_page=10) | 0.85.0, 0.84.0, 0.83.1, 0.83.0, 0.82.0 |
 | [https://repo.packagist.org/p2/irazasyed/telegram-bot-sdk.json](https://repo.packagist.org/p2/irazasyed/telegram-bot-sdk.json) | v3.16.0, v3.15.0, v3.14.0, v3.13.0, v3.12.0 |
 
 ## Changes and availability
