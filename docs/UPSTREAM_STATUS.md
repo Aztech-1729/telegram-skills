@@ -1,8 +1,8 @@
 # Upstream source status
 
-Last attempted check: **2026-11-29T13:42:37Z**.
+Last attempted check: **2026-12-04T05:29:51Z**.
 
-274 sources: 271 unchanged, 3 changed this run, 0 newly observed, 0 unavailable.
+274 sources: 249 unchanged, 25 changed this run, 0 newly observed, 0 unavailable.
 
 This generated report checks the official source ledgers and configured release feeds. A successful fetch establishes an observed content hash. It does **not** certify that a person or agent reviewed the content, that the guides support the new release, or that examples were tested against it.
 
@@ -27,11 +27,13 @@ The original editorial audit is recorded separately in each skill's `references/
 | [https://developers.openai.com/api/reference/python/resources/responses/methods/create](https://developers.openai.com/api/reference/python/resources/responses/methods/create) | recipes | 2026-11-04T12:26:54Z |
 | [https://docs.aiogram.dev/en/latest/](https://docs.aiogram.dev/en/latest/) | aiogram | 2026-11-16T13:04:17Z |
 | [https://docs.docker.com/build/building/best-practices/](https://docs.docker.com/build/building/best-practices/) | advanced-features | 2026-11-28T13:29:43Z |
+| [https://docs.python.org/3/library/sqlite3.html](https://docs.python.org/3/library/sqlite3.html) | recipes | 2026-12-04T05:29:51Z |
 | [https://docs.sqlalchemy.org/en/20/dialects/sqlite.html](https://docs.sqlalchemy.org/en/20/dialects/sqlite.html) | advanced-features | 2026-11-04T12:26:54Z |
 | [https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html](https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html) | advanced-features | 2026-11-04T12:26:54Z |
 | [https://fastapi.tiangolo.com/advanced/custom-response/](https://fastapi.tiangolo.com/advanced/custom-response/) | recipes | 2026-11-08T11:28:10Z |
 | [https://fastapi.tiangolo.com/tutorial/security/first-steps/](https://fastapi.tiangolo.com/tutorial/security/first-steps/) | miniapps | 2026-11-08T11:28:10Z |
 | [https://fastapi.tiangolo.com/tutorial/testing/](https://fastapi.tiangolo.com/tutorial/testing/) | miniapps | 2026-11-08T11:28:10Z |
+| [https://github.com/etcd-io/bbolt](https://github.com/etcd-io/bbolt) | gotd-contrib | 2026-12-04T05:29:51Z |
 | [https://github.com/mtgo-labs/mtgo](https://github.com/mtgo-labs/mtgo) | gotd | 2026-11-18T13:21:40Z |
 | [https://github.com/pengrad/java-telegram-bot-api](https://github.com/pengrad/java-telegram-bot-api) | java | 2026-11-04T12:26:54Z |
 | [https://github.com/pengrad/java-telegram-bot-api/tree/master/library/src/main/java/com/pengrad/telegrambot/model](https://github.com/pengrad/java-telegram-bot-api/tree/master/library/src/main/java/com/pengrad/telegrambot/model) | java | 2026-11-21T12:56:15Z |
@@ -54,6 +56,8 @@ The original editorial audit is recorded separately in each skill's `references/
 | [https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | accessibility, miniapp-design | 2026-11-06T12:23:25Z |
 | [https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html) | accessibility | 2026-11-06T12:23:25Z |
 | [https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html) | accessibility | 2026-11-06T12:23:25Z |
+| [https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) | accessibility, miniapp-design | 2026-12-04T05:29:51Z |
+| [https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) | accessibility, miniapp-design | 2026-12-04T05:29:51Z |
 | [https://www.w3.org/WAI/WCAG22/Understanding/reflow.html](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) | accessibility, miniapp-design | 2026-11-06T12:23:25Z |
 | [https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | accessibility | 2026-11-06T12:23:25Z |
 | [https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) | accessibility | 2026-11-06T12:23:25Z |
@@ -73,24 +77,24 @@ Versions below are upstream observations, not upgraded or certified example depe
 
 | Feed | Observed versions (gotgbot includes release candidates) | Last successful check |
 | --- | --- | --- |
-| [https://api.github.com/repos/PaulSonOfLars/gotgbot/releases?per_page=10](https://api.github.com/repos/PaulSonOfLars/gotgbot/releases?per_page=10) | v2.0.0-rc.37, v2.0.0-rc.36, v2.0.0-rc.35, v2.0.0-rc.34, v2.0.0-rc.33 | 2026-11-29T13:42:37Z |
-| [https://api.github.com/repos/go-telegram/bot/releases?per_page=10](https://api.github.com/repos/go-telegram/bot/releases?per_page=10) | v1.31.0, v1.30.0, v1.29.0, v1.28.0, v1.27.0 | 2026-11-29T13:42:37Z |
-| [https://api.github.com/repos/gotd/contrib/releases?per_page=10](https://api.github.com/repos/gotd/contrib/releases?per_page=10) | v0.26.0, v0.25.0, v0.24.0, v0.23.0, v0.22.0 | 2026-11-29T13:42:37Z |
-| [https://api.github.com/repos/gotd/td/releases?per_page=10](https://api.github.com/repos/gotd/td/releases?per_page=10) | v0.166.1, v0.166.0, v0.165.1, v0.165.0, v0.164.1 | 2026-11-29T13:42:37Z |
-| [https://api.github.com/repos/irazasyed/telegram-bot-sdk/releases?per_page=10](https://api.github.com/repos/irazasyed/telegram-bot-sdk/releases?per_page=10) | v3.16.0, v3.15.0, v3.14.0, v3.13.0, v3.12.0 | 2026-11-29T13:42:37Z |
-| [https://api.github.com/repos/pengrad/java-telegram-bot-api/releases?per_page=10](https://api.github.com/repos/pengrad/java-telegram-bot-api/releases?per_page=10) | 10.4.0, 10.3.0, 10.1.0, 10.0.0, 9.6.0 | 2026-11-29T13:42:37Z |
-| [https://api.github.com/repos/php-telegram-bot/core/releases?per_page=10](https://api.github.com/repos/php-telegram-bot/core/releases?per_page=10) | 0.85.0, 0.84.0, 0.83.1, 0.83.0, 0.82.0 | 2026-11-29T13:42:37Z |
-| [https://api.github.com/repos/rubenlagus/TelegramBots/releases?per_page=10](https://api.github.com/repos/rubenlagus/TelegramBots/releases?per_page=10) | v10.4.0, v10.3.0, v10.2.1, v10.2.0, v10.1.1 | 2026-11-29T13:42:37Z |
-| [https://api.github.com/repos/teloxide/teloxide/releases?per_page=10](https://api.github.com/repos/teloxide/teloxide/releases?per_page=10) | v0.17.0, v0.16.0, v0.15.0, v0.14.1, v0.14.0 | 2026-11-29T13:42:37Z |
-| [https://api.nuget.org/v3-flatcontainer/telegram.bot/index.json](https://api.nuget.org/v3-flatcontainer/telegram.bot/index.json) | 22.10.5, 22.10.4, 22.10.3.4, 22.10.3.3, 22.10.3.2 | 2026-11-29T13:42:37Z |
-| [https://crates.io/api/v1/crates/teloxide](https://crates.io/api/v1/crates/teloxide) | 0.17.0 | 2026-11-29T13:42:37Z |
-| [https://pypi.org/pypi/Telethon/json](https://pypi.org/pypi/Telethon/json) | 1.46.0 | 2026-11-29T13:42:37Z |
-| [https://pypi.org/pypi/aiogram/json](https://pypi.org/pypi/aiogram/json) | 3.34.0 | 2026-11-29T13:42:37Z |
-| [https://pypi.org/pypi/python-telegram-bot/json](https://pypi.org/pypi/python-telegram-bot/json) | 22.8 | 2026-11-29T13:42:37Z |
-| [https://registry.npmjs.org/grammy/latest](https://registry.npmjs.org/grammy/latest) | 1.48.0 | 2026-11-29T13:42:37Z |
-| [https://registry.npmjs.org/skills/latest](https://registry.npmjs.org/skills/latest) | 1.9.1 | 2026-11-29T13:42:37Z |
-| [https://registry.npmjs.org/telegraf/latest](https://registry.npmjs.org/telegraf/latest) | 4.16.3 | 2026-11-29T13:42:37Z |
-| [https://repo.packagist.org/p2/irazasyed/telegram-bot-sdk.json](https://repo.packagist.org/p2/irazasyed/telegram-bot-sdk.json) | v3.16.0, v3.15.0, v3.14.0, v3.13.0, v3.12.0 | 2026-11-29T13:42:37Z |
+| [https://api.github.com/repos/PaulSonOfLars/gotgbot/releases?per_page=10](https://api.github.com/repos/PaulSonOfLars/gotgbot/releases?per_page=10) | v2.0.0-rc.37, v2.0.0-rc.36, v2.0.0-rc.35, v2.0.0-rc.34, v2.0.0-rc.33 | 2026-12-04T05:29:51Z |
+| [https://api.github.com/repos/go-telegram/bot/releases?per_page=10](https://api.github.com/repos/go-telegram/bot/releases?per_page=10) | v1.31.1, v1.31.0, v1.30.0, v1.29.0, v1.28.0 | 2026-12-04T05:29:51Z |
+| [https://api.github.com/repos/gotd/contrib/releases?per_page=10](https://api.github.com/repos/gotd/contrib/releases?per_page=10) | v0.26.0, v0.25.0, v0.24.0, v0.23.0, v0.22.0 | 2026-12-04T05:29:51Z |
+| [https://api.github.com/repos/gotd/td/releases?per_page=10](https://api.github.com/repos/gotd/td/releases?per_page=10) | v0.167.3, v0.167.2, v0.167.1, v0.167.0, v0.166.1 | 2026-12-04T05:29:51Z |
+| [https://api.github.com/repos/irazasyed/telegram-bot-sdk/releases?per_page=10](https://api.github.com/repos/irazasyed/telegram-bot-sdk/releases?per_page=10) | v3.16.0, v3.15.0, v3.14.0, v3.13.0, v3.12.0 | 2026-12-04T05:29:51Z |
+| [https://api.github.com/repos/pengrad/java-telegram-bot-api/releases?per_page=10](https://api.github.com/repos/pengrad/java-telegram-bot-api/releases?per_page=10) | 10.4.0, 10.3.0, 10.1.0, 10.0.0, 9.6.0 | 2026-12-04T05:29:51Z |
+| [https://api.github.com/repos/php-telegram-bot/core/releases?per_page=10](https://api.github.com/repos/php-telegram-bot/core/releases?per_page=10) | 0.85.0, 0.84.0, 0.83.1, 0.83.0, 0.82.0 | 2026-12-04T05:29:51Z |
+| [https://api.github.com/repos/rubenlagus/TelegramBots/releases?per_page=10](https://api.github.com/repos/rubenlagus/TelegramBots/releases?per_page=10) | v10.4.0, v10.3.0, v10.2.1, v10.2.0, v10.1.1 | 2026-12-04T05:29:51Z |
+| [https://api.github.com/repos/teloxide/teloxide/releases?per_page=10](https://api.github.com/repos/teloxide/teloxide/releases?per_page=10) | v0.17.0, v0.16.0, v0.15.0, v0.14.1, v0.14.0 | 2026-12-04T05:29:51Z |
+| [https://api.nuget.org/v3-flatcontainer/telegram.bot/index.json](https://api.nuget.org/v3-flatcontainer/telegram.bot/index.json) | 22.10.5.1, 22.10.5, 22.10.4, 22.10.3.4, 22.10.3.3 | 2026-12-04T05:29:51Z |
+| [https://crates.io/api/v1/crates/teloxide](https://crates.io/api/v1/crates/teloxide) | 0.17.0 | 2026-12-04T05:29:51Z |
+| [https://pypi.org/pypi/Telethon/json](https://pypi.org/pypi/Telethon/json) | 1.46.0 | 2026-12-04T05:29:51Z |
+| [https://pypi.org/pypi/aiogram/json](https://pypi.org/pypi/aiogram/json) | 3.34.0 | 2026-12-04T05:29:51Z |
+| [https://pypi.org/pypi/python-telegram-bot/json](https://pypi.org/pypi/python-telegram-bot/json) | 22.8 | 2026-12-04T05:29:51Z |
+| [https://registry.npmjs.org/grammy/latest](https://registry.npmjs.org/grammy/latest) | 1.48.0 | 2026-12-04T05:29:51Z |
+| [https://registry.npmjs.org/skills/latest](https://registry.npmjs.org/skills/latest) | 1.10.1 | 2026-12-04T05:29:51Z |
+| [https://registry.npmjs.org/telegraf/latest](https://registry.npmjs.org/telegraf/latest) | 4.16.3 | 2026-12-04T05:29:51Z |
+| [https://repo.packagist.org/p2/irazasyed/telegram-bot-sdk.json](https://repo.packagist.org/p2/irazasyed/telegram-bot-sdk.json) | v3.16.0, v3.15.0, v3.14.0, v3.13.0, v3.12.0 | 2026-12-04T05:29:51Z |
 
 ## Coverage and operation
 
