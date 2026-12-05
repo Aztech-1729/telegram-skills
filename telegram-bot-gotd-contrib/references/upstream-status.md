@@ -1,8 +1,8 @@
 # Upstream observations
 
-Generated from the source check at **2026-11-28T13:29:43Z**.
+Generated from the source check at **2026-12-05T13:39:56Z**.
 
-25 tracked sources; 0 unavailable; 5 changed sources await content review.
+25 tracked sources; 0 unavailable; 6 changed sources await content review.
 
 Read [the source register](sources.md) for the editorial review and framework baseline. These machine observations do not certify compatibility or advance that review date. Compare your installed dependency with the observed versions before using new APIs.
 
@@ -11,12 +11,13 @@ Read [the source register](sources.md) for the editorial review and framework ba
 | Official feed | Observed versions |
 | --- | --- |
 | [https://api.github.com/repos/gotd/contrib/releases?per_page=10](https://api.github.com/repos/gotd/contrib/releases?per_page=10) | v0.26.0, v0.25.0, v0.24.0, v0.23.0, v0.22.0 |
-| [https://api.github.com/repos/gotd/td/releases?per_page=10](https://api.github.com/repos/gotd/td/releases?per_page=10) | v0.166.1, v0.166.0, v0.165.1, v0.165.0, v0.164.1 |
+| [https://api.github.com/repos/gotd/td/releases?per_page=10](https://api.github.com/repos/gotd/td/releases?per_page=10) | v0.173.0, v0.172.1, v0.172.0, v0.171.3, v0.171.2 |
 
 ## Changes and availability
 
 - Content changed: [https://api.github.com/repos/gotd/contrib/releases?per_page=10](https://api.github.com/repos/gotd/contrib/releases?per_page=10); first detected 2026-11-12T13:09:07Z.
 - Content changed: [https://api.github.com/repos/gotd/td/releases?per_page=10](https://api.github.com/repos/gotd/td/releases?per_page=10); first detected 2026-11-12T13:09:07Z.
+- Content changed: [https://github.com/etcd-io/bbolt](https://github.com/etcd-io/bbolt); first detected 2026-12-04T05:29:51Z.
 - Content changed: [https://gotd.dev/docs/helpers/middleware/](https://gotd.dev/docs/helpers/middleware/); first detected 2026-11-08T11:28:10Z.
 - Content changed: [https://proxy.golang.org/github.com/gotd/contrib/@latest](https://proxy.golang.org/github.com/gotd/contrib/@latest); first detected 2026-11-12T13:09:07Z.
 - Content changed: [https://proxy.golang.org/github.com/gotd/td/@latest](https://proxy.golang.org/github.com/gotd/td/@latest); first detected 2026-11-12T13:09:07Z.
