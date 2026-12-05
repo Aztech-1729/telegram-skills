@@ -1,8 +1,8 @@
 # Upstream observations
 
-Generated from the source check at **2026-11-29T13:42:37Z**.
+Generated from the source check at **2026-12-05T13:39:56Z**.
 
-12 tracked sources; 0 unavailable; 8 changed sources await content review.
+12 tracked sources; 0 unavailable; 10 changed sources await content review.
 
 Read [the source register](sources.md) for the editorial review and framework baseline. These machine observations do not certify compatibility or advance that review date. Compare your installed dependency with the observed versions before using new APIs.
 
@@ -18,6 +18,8 @@ Read [the source register](sources.md) for the editorial review and framework ba
 - Content changed: [https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html); first detected 2026-11-06T12:23:25Z.
 - Content changed: [https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html); first detected 2026-11-06T12:23:25Z.
 - Content changed: [https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html); first detected 2026-11-06T12:23:25Z.
+- Content changed: [https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html); first detected 2026-12-04T05:29:51Z.
+- Content changed: [https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html); first detected 2026-12-04T05:29:51Z.
 - Content changed: [https://www.w3.org/WAI/WCAG22/Understanding/reflow.html](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html); first detected 2026-11-06T12:23:25Z.
 - Content changed: [https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html); first detected 2026-11-06T12:23:25Z.
 - Content changed: [https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html); first detected 2026-11-06T12:23:25Z.
