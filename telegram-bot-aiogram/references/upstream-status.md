@@ -1,6 +1,6 @@
 # Upstream observations
 
-Generated from the source check at **2026-12-05T13:39:56Z**.
+Generated from the source check at **2026-12-06T13:52:55Z**.
 
 28 tracked sources; 0 unavailable; 4 changed sources await content review.
 
