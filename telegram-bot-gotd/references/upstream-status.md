@@ -1,6 +1,6 @@
 # Upstream observations
 
-Generated from the source check at **2026-12-11T21:18:19Z**.
+Generated from the source check at **2026-12-13T19:26:21Z**.
 
 27 tracked sources; 0 unavailable; 3 changed sources await content review.
 
@@ -10,7 +10,7 @@ Read [the source register](sources.md) for the editorial review and framework ba
 
 | Official feed | Observed versions |
 | --- | --- |
-| [https://api.github.com/repos/gotd/td/releases?per_page=10](https://api.github.com/repos/gotd/td/releases?per_page=10) | v0.179.0, v0.178.3, v0.178.2, v0.178.1, v0.178.0 |
+| [https://api.github.com/repos/gotd/td/releases?per_page=10](https://api.github.com/repos/gotd/td/releases?per_page=10) | v0.180.0, v0.179.0, v0.178.3, v0.178.2, v0.178.1 |
 
 ## Changes and availability
 
