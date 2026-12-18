@@ -180,7 +180,7 @@ The active [validation workflow](../.github/workflows/validate.yml) also checks
 JavaScript, builds the language starters, tests installation and checks public
 endpoints. It runs
 weekly on Monday at 04:17 UTC, as well as on pushes, pull requests and manual runs.
-Daily source refreshes are scheduled for 04:37 UTC. Weekly Dependabot checks cover
+Daily source refreshes are scheduled for 04:37 UTC. Daily Dependabot checks cover
 pip, npm, Go modules, Maven, NuGet, Composer, Cargo and GitHub Actions; only eligible
 minor and patch updates can auto-merge through the required `validation` check.
 The daily Codex agent reviews major upgrades and instructional changes, adapts
