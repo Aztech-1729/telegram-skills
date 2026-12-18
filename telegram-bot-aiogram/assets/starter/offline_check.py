@@ -6,11 +6,11 @@ from unittest.mock import AsyncMock
 
 from aiogram import Bot
 from aiogram.filters import CommandObject
-from aiogram.methods import AnswerCallbackQuery
+from aiogram.methods import AnswerCallbackQuery, GetMe
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.storage.base import StorageKey
 from aiogram.fsm.storage.memory import MemoryStorage
-from aiogram.types import CallbackQuery, Update, User
+from aiogram.types import BotFullInfo, CallbackQuery, Update, User
 
 import bot
 
@@ -63,6 +63,21 @@ class StarterChecks(unittest.IsolatedAsyncioTestCase):
         await bot.close_menu(query, bot.MenuCB(action="close", owner=20))
         query.answer.assert_awaited_once_with("This menu belongs to another user.", show_alert=True)
         message.edit_text.assert_not_awaited()
+
+    async def test_get_me_returns_bot_full_info(self):
+        self.assertIs(GetMe.__returning__, BotFullInfo)
+        self.assertNotIn("last_name", BotFullInfo.model_fields)
+
+    async def test_authorized_inline_callback_edits_without_message(self):
+        client = SimpleNamespace(edit_message_text=AsyncMock())
+        query = SimpleNamespace(from_user=SimpleNamespace(id=20), message=None,
+                                inline_message_id="inline-demo", bot=client,
+                                answer=AsyncMock())
+        await bot.close_menu(query, bot.MenuCB(action="close", owner=20))
+        query.answer.assert_awaited_once_with()
+        client.edit_message_text.assert_awaited_once_with(
+            text="Menu closed.", inline_message_id="inline-demo", reply_markup=None
+        )
 
     async def test_redis_state_and_locks_are_namespaced_by_bot(self):
         dp = bot.build_dispatcher("redis://localhost:6379/15")
