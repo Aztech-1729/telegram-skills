@@ -13,3 +13,10 @@ starter directory with [requirements.txt](../assets/starter/requirements.txt) in
 The repository [validation record](https://github.com/Aztech-1729/telegram-skills/blob/main/docs/VALIDATION.md) supplies the combined
 runner. Redis deployment, webhook hosting and actual Telegram reception/rendering
 require separate integration checks.
+
+## Upgrade validation
+
+The starter now targets aiogram 3.34.0. The original result above is historical.
+The added offline checks cover the new GetMe return contract and authorized inline
+callback editing. Use the exact revision's native CI results for upgrade validation;
+no live bot call is required or claimed.
