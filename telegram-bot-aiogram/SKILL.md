@@ -5,7 +5,9 @@ description: Build, migrate, or debug Telegram Bot API bots using aiogram 3, esp
 
 # Telegram bots with aiogram 3
 
-The researched baseline is **aiogram 3.31.0**, released **2026-08-26**, **Python 3.10+**, **Bot API 10.3**, checked **2026-10-03**. Respect the project's installed version; consult [sources](references/sources.md) before using newer API fields or migrating aiogram 2 code.
+The original researched baseline is **aiogram 3.31.0**, released **2026-08-26**, **Python 3.10+**, **Bot API 10.3**, checked **2026-10-03**. Respect the project's installed version; consult [sources](references/sources.md) before using newer API fields or migrating aiogram 2 code.
+
+The bundled starter targets **aiogram 3.34.0** (Python 3.11+, Bot API 10.5). See the focused [upgrade notes](references/guide.md#upgrade-to-3340) before migrating; older reference sections remain dated. Live behavior and compatibility with the installed API server require separate verification.
 
 ## Workflow
 

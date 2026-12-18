@@ -6,11 +6,19 @@ Contents: setup/migration; routers and filters; typed callbacks; FSM/storage/iso
 
 ## Setup, version boundaries and framework choice
 
-Install `aiogram==3.31.0`; add documented extras only when needed: `[redis]` for Redis FSM, `[i18n]` for gettext/Babel, or other package-listed options. **There is no `[fastapi]` extra** in this release. FastAPI is separately installed and integrated through a request adapter. New projects may use the dated baseline pin; existing projects keep their pin until migration is tested. The starter's `BOT_TOKEN` and optional `REDIS_URL` are local configuration conventions.
+The original reference pin was `aiogram==3.31.0`; the bundled starter now targets `aiogram==3.34.0`. For new installations use the starter's requirements; existing projects must test the migration. add documented extras only when needed: `[redis]` for Redis FSM, `[i18n]` for gettext/Babel, or other package-listed options. **There is no `[fastapi]` extra** in this release. FastAPI is separately installed and integrated through a request adapter. New projects may use the dated baseline pin; existing projects keep their pin until migration is tested. The starter's `BOT_TOKEN` and optional `REDIS_URL` are local configuration conventions.
 
 aiogram offers native routers, FSM, magic filters, CallbackData and named DI. PTB is also suitable for ordinary bots, particularly existing PTB applications or a requested JobQueue/ConversationHandler architecture; do not impose migration. Telethon addresses different MTProto/user-account needs.
 
 For aiogram 2 migration: Dispatcher no longer takes Bot; replace executor startup with asyncio/polling or explicit webhook lifecycle; use keyword model/method fields; configure HTML/defaults with `DefaultBotProperties`; register explicit content/state filters; use `CommandObject.args` instead of removed `message.get_args`; replace `forward_from` with `forward_origin`. Models can be frozen, optional fields can be None, and callbacks may carry inaccessible messages. Storage-key/state migrations can invalidate live conversations; plan recovery. New 3.31.0 changes include API 10.3 ephemeral-message parameters and fixes to defaults/webhook DI—do not invent signatures for these features from older snippets. [Migration](https://docs.aiogram.dev/en/v3.31.0/migration_2_to_3.html), [release notes](https://docs.aiogram.dev/en/v3.31.0/changelog.html), [package metadata](https://pypi.org/pypi/aiogram/3.31.0/json).
+
+## Upgrade to 3.34.0
+
+Focused release review, 2026-12-18: the [3.32.0 release](https://github.com/aiogram/aiogram/releases/tag/v3.32.0) raises the Python minimum to 3.11 and introduces `tasks_shutdown_timeout` for polling shutdown. The [3.33.0 release](https://github.com/aiogram/aiogram/releases/tag/v3.33.0) fixes token leakage in network errors, filter authorization behavior and nested-message validation cost. Upgrade rather than relying on the older baseline. Avoid logging exception `.original`, which may retain a token. Declare async filters with `async def`, and regression-test filter chains and state restrictions.
+
+The [3.34.0 release](https://github.com/aiogram/aiogram/releases/tag/v3.34.0) supports Bot API 10.5. `Bot.get_me()` and `Bot.me()` now return `BotFullInfo`, not `User`; do not read `last_name` or assume User-only fields. A self-hosted Bot API server must support 10.5 for the new getMe response contract. Incoming `from_user` is still a user. Callbacks may carry `inline_message_id` instead of `message` even for messages sent by the bot, depending on settings. Preserve actor/resource authorization and handle both edit paths. Rich expandable quote builders must migrate from deprecated `text` to `blocks` when targeting the new API.
+
+These are focused release and source findings, not a re-review of every linked reference or proof that the upgraded starter passes live tests. The original 3.31.0 references below remain historical; inspect the installed SDK for current signatures.
 
 ## Dispatcher, Router and filters
 

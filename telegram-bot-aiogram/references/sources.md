@@ -34,3 +34,16 @@ The original starter has offline checks; no Telegram or Redis connections were u
 ## Focused audit — 2026-10-04
 
 The [official release feed](https://pypi.org/pypi/aiogram/json) still reports 3.31.0. The pinned [DefaultKeyBuilder source](https://docs.aiogram.dev/en/v3.31.0/_modules/aiogram/fsm/storage/base.html) defaults with_bot_id to False; the starter now explicitly includes it and shares that builder with Redis event isolation. Its key tests do not connect to Redis. The [dispatcher implementation](https://docs.aiogram.dev/en/v3.31.0/_modules/aiogram/dispatcher/dispatcher.html) establishes the polling task/shutdown boundary described in the guide. Eight offline tests passed, including real stale-callback feed_update with a mocked bot session and failed-reply state retention.
+
+## Focused upgrade review — 2026-12-18
+
+The starter and development test requirements target 3.34.0. Official sources reviewed for the version delta:
+
+- https://github.com/aiogram/aiogram/releases/tag/v3.32.0 — Python support and polling shutdown changes.
+- https://github.com/aiogram/aiogram/releases/tag/v3.33.0 — security fixes for network errors, filter handling and nested-message validation.
+- https://github.com/aiogram/aiogram/releases/tag/v3.34.0 — Bot API 10.5, BotFullInfo and callback behavior.
+- https://github.com/aiogram/aiogram/blob/v3.34.0/pyproject.toml — Python >=3.11,<3.16 and pydantic >=2.8.0,<2.15.
+- https://github.com/aiogram/aiogram/blob/v3.34.0/aiogram/methods/get_me.py — GetMe return type.
+- https://github.com/aiogram/aiogram/blob/v3.34.0/aiogram/types/bot_full_info.py — new bot identity model.
+
+The original source ledger remains dated. This focused review does not acknowledge generated pending source hashes or establish live compatibility; the exact revision must pass native validation before merge.
