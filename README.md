@@ -1,33 +1,83 @@
-# Telegram Skills
+<p align="center">
+  <img src="assets/plugin-icon.svg" width="88" height="88" alt="Telegram Skills icon">
+</p>
 
-[![Validate skill pack](https://github.com/Aztech-1729/telegram-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/Aztech-1729/telegram-skills/actions/workflows/validate.yml)
-[![Refresh upstream evidence](https://github.com/Aztech-1729/telegram-skills/actions/workflows/upstream-refresh.yml/badge.svg)](https://github.com/Aztech-1729/telegram-skills/actions/workflows/upstream-refresh.yml)
+<h1 align="center">Telegram Skills</h1>
 
-**21 focused skills for AI agents building Telegram bots and Mini Apps across
-Python, Go, JavaScript/TypeScript, Java, .NET, PHP and Rust.**
+<p align="center"><strong>Build better Telegram bots and Mini Apps with your AI coding agent.</strong></p>
 
-Includes dedicated guidance for chat UX, Mini App visual systems and accessibility:
-button roles/colors, navigation, responsive forms, themes, contrast, focus,
-localization and recovery states. The [2026-10-04 audit](docs/AUDIT.md) records
-the concrete reliability fixes and validation boundaries.
+<p align="center">
+  21 focused agent skills · 7 languages · Bot API + MTProto · reusable starters
+</p>
 
-The [public-pack comparison](docs/COMPARISON.md) records where other Telegram
-skills have deeper coverage and which gaps this pack addresses. It uses dated
-repository snapshots and concrete capabilities rather than an overall ranking.
+<p align="center">
+  <a href="https://github.com/Aztech-1729/telegram-skills/actions/workflows/validate.yml"><img src="https://github.com/Aztech-1729/telegram-skills/actions/workflows/validate.yml/badge.svg" alt="Validate skill pack"></a>
+  <a href="https://github.com/Aztech-1729/telegram-skills/actions/workflows/upstream-refresh.yml"><img src="https://github.com/Aztech-1729/telegram-skills/actions/workflows/upstream-refresh.yml/badge.svg" alt="Refresh upstream evidence"></a>
+</p>
 
-Choose a framework, load the feature skills needed for the task, then use the
-linked reference and starter. Each skill has concise activation metadata,
-practical implementation guidance and a dated primary-source register.
+<p align="center">
+  <a href="#install">Install</a> · <a href="#try-it-in-your-agent">Try it</a> · <a href="#framework-skills">Frameworks</a> · <a href="#feature-and-product-skills">Features</a> · <a href="docs/VALIDATION.md">Validation</a> · <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-## Install
-
-Run this from the project where your agent works:
+Telegram Skills gives Codex, Claude Code, OpenCode and other compatible coding
+agents focused Telegram development instructions, implementation references and
+reusable examples. Instead of guessing SDK signatures or combining unrelated
+tutorials, your agent can choose the framework and feature guidance for your project.
 
 ```sh
 npx --yes skills add Aztech-1729/telegram-skills --all
 ```
 
-This installs all **21 complete skills** and targets every agent supported by the
+Run this in your project, then ask your agent to build or review a Telegram bot.
+Requires Node.js 22.20+, npm and Git. No Telegram token is required to install.
+
+## What you can build
+
+| Project | Included guidance |
+|---|---|
+| Chat bots and menus | Handlers, keyboards, callbacks, Rich Messages, navigation |
+| Mini Apps | Signed authentication, backend-owned data, responsive UI, accessible controls |
+| Digital stores | Stars invoices, duplicate-safe fulfillment and refund handling |
+| Reliable services | Webhooks, durable queues, persistence, retries and deployment |
+| MTProto integrations | Authorized sessions, peer resolution, updates and recovery |
+
+**Why this pack:** keep your existing framework, combine only the skills relevant
+to your task, and use examples backed by dated primary-source references and
+automated checks. See the [audit](docs/AUDIT.md) and
+[public-pack comparison](docs/COMPARISON.md) for evidence and limitations.
+
+This is an instruction and example pack, not an AI model, hosted bot, account
+service or replacement for live testing.
+
+## Try it in your agent
+
+After installation, copy one of these prompts into your coding agent:
+
+**Build a bot**
+
+> Use telegram-bot-aiogram, telegram-bot-keyboards-ui and telegram-bot-ux to build
+> a support bot with a start menu, callback navigation, accessible labels and
+> offline tests. Keep tokens in environment variables.
+
+**Build a Mini App**
+
+> Use telegram-bot-miniapps, telegram-bot-miniapp-design and
+> telegram-bot-accessibility to build a responsive task dashboard. Validate
+> Telegram initData on the server and test expired sessions and theme changes.
+
+**Review an existing bot**
+
+> Identify my existing Telegram framework. Load the matching skill and
+> telegram-bot-advanced-features. Review webhook security, retry behavior,
+> duplicate updates and persistence. Fix verified issues and run offline tests.
+
+Browse more [task combinations](#common-task-bundles). See the
+[installation guide](docs/INSTALLATION.md) for native plugins and explicit skill
+selectors.
+
+## Install
+
+The command above installs all **21 complete skills** and targets every agent supported by the
 [skills CLI](https://github.com/vercel-labs/skills/blob/v1.7.4/docs/agents.md), including
 Codex, Claude Code and OpenCode. Unconfigured agent directories may be skipped;
 check the installer output and rerun after configuring a host. The command does
@@ -168,6 +218,12 @@ official lookup routes in the [capability map](telegram-bot-fundamentals/referen
 They do not each have an end-to-end starter in this pack.
 
 ## Browse or contribute to the source
+
+Found a bug, missing API capability or outdated framework example? Read the
+[contribution guide](CONTRIBUTING.md) and report reproducible issues. Report
+security vulnerabilities privately using the [security policy](SECURITY.md).
+If the pack helped your project, consider starring the repository or sharing
+it with another Telegram developer.
 
 This repository is public:
 
