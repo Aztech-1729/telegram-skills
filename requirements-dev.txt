@@ -1,9 +1,9 @@
 # Versions used for offline checks, not claims about latest upstream releases.
-PyYAML==6.0.3
+PyYAML==6.0.5
 python-telegram-bot[job-queue,rate-limiter,webhooks]==22.8
 aiogram[redis,i18n]==3.34.0
-Telethon==1.45.0
-fastapi==0.162.5
+Telethon==1.46.0
+fastapi==0.168.1
 httpx==0.28.1
-SQLAlchemy[asyncio]==2.1.8
+SQLAlchemy[asyncio]==2.1.10
 aiosqlite==0.22.1

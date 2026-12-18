@@ -5,7 +5,9 @@ description: Develop, debug, or migrate Telegram MTProto applications explicitly
 
 # Telegram with Telethon 1.x
 
-Use the installed project version first. The researched baseline is **Telethon 1.45.0**, released **2026-09-10**, with generated **MTProto layer 229** types. Checked through **2026-10-03**. These examples target Python 3.10+ and were checked on Python 3.12; package metadata has a broader Python minimum, which is not a claim that every old interpreter was tested. Read [sources](references/sources.md) before changing the baseline or mixing v2 APIs.
+Use the installed project version first. The original researched baseline is **Telethon 1.45.0**, released **2026-09-10**, with generated **MTProto layer 229** types. Checked through **2026-10-03**. These examples target Python 3.10+ and were checked on Python 3.12; package metadata has a broader Python minimum, which is not a claim that every old interpreter was tested. Read [sources](references/sources.md) before changing the baseline or mixing v2 APIs.
+
+The bundled starter now pins **Telethon 1.46.0**, with generated **MTProto layer 233**. Its offline checks assert that layer and exercise the existing v1 handlers. The dated sources below remain historical; use the exact revision's CI results to assess the upgrade.
 
 ## Workflow
 
