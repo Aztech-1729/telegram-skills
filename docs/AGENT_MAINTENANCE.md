@@ -45,8 +45,7 @@ unverified mirror, disable TLS verification or weaken a required check to resolv
 a failure. Unattended merges must stay within the maintenance helper's file
 allowlist and cannot delete or rename files.
 
-The dedicated Telegram test bot is restricted to the existing default-branch
-`getMe` check. This task does not authorize sending messages, reading chat
+CI does not authenticate Telegram bots. This task does not authorize sending messages, reading chat
 history, changing webhooks, deploying bots or making payments. A new example
 needing those capabilities must state the remaining verification accurately.
 

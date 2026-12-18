@@ -245,7 +245,7 @@ the [validation record](docs/VALIDATION.md). The
 passed all 13 jobs across seven languages, including five Go builds, behavioral
 tests for frameworks and feature helpers, maintenance tests, 14 public
 HTTP checks and read-only `getMe` authentication with a dedicated test bot.
-It did not test live message delivery, payments or deployment.
+It did not test live message delivery, payments or deployment. Current CI no longer authenticates a test bot; live verification is separate.
 
 ## Working rules
 

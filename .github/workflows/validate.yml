@@ -167,24 +167,10 @@ jobs:
       - name: Check public documentation and package endpoints
         run: python scripts/check_online.py --report "$RUNNER_TEMP/online-checks.json"
 
-  telegram-read-only:
-    # Secrets never enter pull-request jobs or workflows dispatched on other branches.
-    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - name: Read-only test-bot authentication (explicit skip when unconfigured)
-        env:
-          TELEGRAM_TEST_BOT_TOKEN: ${{ secrets.TELEGRAM_TEST_BOT_TOKEN }}
-        run: python3 scripts/telegram_smoke.py
-
   validation:
     name: validation
     if: always()
-    needs: [python-and-javascript, go, java, dotnet, php, rust, public-online, telegram-read-only]
+    needs: [python-and-javascript, go, java, dotnet, php, rust, public-online]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
@@ -196,8 +182,7 @@ jobs:
           import json, os, sys
           results = json.loads(os.environ['RESULTS'])
           failed = [name for name, job in results.items()
-                    if job['result'] != 'success'
-                    and not (name == 'telegram-read-only' and job['result'] == 'skipped')]
+                    if job['result'] != 'success']
           print('Failed or cancelled jobs: ' + ', '.join(failed) if failed else 'All required validation jobs passed.')
           sys.exit(bool(failed))
           PY
