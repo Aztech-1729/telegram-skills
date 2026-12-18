@@ -1,5 +1,5 @@
 import static org.junit.jupiter.api.Assertions.*;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +22,7 @@ class EchoBotTest {
 
     @Test
     void preservesTopicAndPlainTextWithoutNetwork() throws Exception {
-        Update update = new ObjectMapper().readValue("""
+        Update update = new JsonMapper().readValue("""
             {"update_id":1,"message":{"message_id":2,"date":1,
              "chat":{"id":-1001234567890,"type":"supergroup","title":"Fixture"},
              "text":"<plain & text>","is_topic_message":true,"message_thread_id":42}}
@@ -37,7 +37,7 @@ class EchoBotTest {
 
     @Test
     void preservesDirectMessageTopic() throws Exception {
-        Update update = new ObjectMapper().readValue("""
+        Update update = new JsonMapper().readValue("""
             {"update_id":4,"message":{"message_id":2,"date":1,
              "chat":{"id":-1001234567890,"type":"supergroup","title":"Fixture"},
              "text":"Hello","direct_messages_topic":{"topic_id":42}}}
@@ -49,7 +49,7 @@ class EchoBotTest {
 
     @Test
     void refusesAnUnrepresentableDirectTopicWithoutTruncation() throws Exception {
-        Update update = new ObjectMapper().readValue("""
+        Update update = new JsonMapper().readValue("""
             {"update_id":5,"message":{"message_id":2,"date":1,
              "chat":{"id":-1001234567890,"type":"supergroup","title":"Fixture"},
              "text":"Hello","direct_messages_topic":{"topic_id":4294967296}}}
@@ -60,7 +60,7 @@ class EchoBotTest {
 
     @Test
     void ignoresCallbackAndEditedMessageVariants() throws Exception {
-        ObjectMapper mapper = new ObjectMapper();
+        JsonMapper mapper = new JsonMapper();
         try (EchoBot bot = new EchoBot(client)) {
             bot.consume(mapper.readValue("""
                 {"update_id":2,"callback_query":{"id":"fixture","chat_instance":"fixture-chat",
