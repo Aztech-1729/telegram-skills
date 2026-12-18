@@ -57,7 +57,7 @@ public final class EchoBot extends DefaultLongPollingUpdateConsumer {
         }
         ScheduledExecutorService pollingExecutor = Executors.newSingleThreadScheduledExecutor();
         TelegramBotsLongPollingApplication application = new TelegramBotsLongPollingApplication(
-                com.fasterxml.jackson.databind.ObjectMapper::new,
+                tools.jackson.databind.json.JsonMapper::new,
                 new org.telegram.telegrambots.longpolling.util.TelegramOkHttpClientFactory.DefaultOkHttpClientCreator(),
                 () -> pollingExecutor);
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
