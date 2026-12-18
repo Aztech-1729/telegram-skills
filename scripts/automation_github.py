@@ -309,7 +309,7 @@ def release(event_path):
     protected()
     versions = [json.loads((ROOT / path).read_text(encoding="utf-8"))["version"]
                 for path in (".codex-plugin/plugin.json", ".claude-plugin/plugin.json")]
-    if versions[0] != versions[1] or not re.fullmatch(r"[0-9]+\\.[0-9]+\\.[0-9]+", versions[0]):
+    if versions[0] != versions[1] or not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", versions[0]):
         raise RuntimeError("Native plugin versions must match and be stable")
     tag = "v" + versions[0]
     if api(f"repos/{REPO}/releases/tags/{tag}", missing=True) is not None:
