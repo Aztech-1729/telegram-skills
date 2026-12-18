@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Telegram Skills, 21 agent skills across seven languages">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071b32"/><stop offset="1" stop-color="#0a4468"/></linearGradient></defs>
+<rect width="1280" height="640" fill="url(#bg)"/>
+<circle cx="1110" cy="80" r="280" fill="#1599df" opacity=".1"/>
+<rect x="80" y="84" width="92" height="92" rx="23" fill="#087db6"/><path d="m99 129 54-25-12 53-16-18-12 8 1-13z" fill="#fff"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#fff"><text x="194" y="125" font-size="22" letter-spacing="3" fill="#8bd7ff">AZTECH / AGENT SKILLS</text><text x="80" y="258" font-size="78" font-weight="700">Telegram Skills</text><text x="82" y="322" font-size="30" fill="#c7e7fa">Build better bots and Mini Apps with your AI agent.</text>
+<g font-size="28" font-weight="700"><text x="82" y="404">21 skills</text><text x="305" y="404">7 languages</text><text x="570" y="404">Bot API + MTProto</text></g>
+<rect x="80" y="448" width="1120" height="72" rx="15" fill="#041323" stroke="#22618b"/><text x="106" y="492" font-size="26" font-family="monospace" fill="#91ddff">npx skills add Aztech-1729/telegram-skills --all</text>
+<text x="82" y="576" font-size="23" fill="#c7e7fa">Codex  ·  Claude Code  ·  OpenCode</text></g></svg>
