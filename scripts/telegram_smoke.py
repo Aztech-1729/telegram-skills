@@ -37,9 +37,26 @@ def main() -> int:
                 if len(body) > 65536 or not validate_response(json.loads(body)):
                     raise ValueError("Unexpected getMe response")
             message, code = "PASSED: Telegram getMe authenticated the dedicated test bot (read-only).", 0
-        except (HTTPError, URLError, OSError, ValueError):
-            # Exception reprs and Telegram descriptions may expose credentials.
-            message, code = "FAILED: Telegram getMe could not authenticate or returned an invalid response; credentials were not logged.", 1
+        except HTTPError as exc:
+            # Never log exception text, URLs, headers or response bodies.
+            status = exc.code
+            if status in (401, 403):
+                reason = "authentication rejected"
+            elif status == 404:
+                reason = "endpoint or token invalid"
+            elif status == 429:
+                reason = "rate limited"
+            elif 500 <= status <= 599:
+                reason = "upstream service error"
+            elif 300 <= status <= 399:
+                reason = "redirect rejected"
+            else:
+                reason = "unexpected HTTP error"
+            message, code = f"FAILED: Telegram getMe: {reason} (HTTP {status}).", 1
+        except (URLError, OSError):
+            message, code = "FAILED: Telegram getMe network or transport error.", 1
+        except ValueError:
+            message, code = "FAILED: Telegram getMe response validation failed.", 1
     print(message)
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(summary, "a", encoding="utf-8") as handle:
