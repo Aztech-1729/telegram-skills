@@ -16,6 +16,11 @@
 </p>
 
 <p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT license"></a>
+  <a href="https://skills.sh/aztech-1729/telegram-skills"><img src="https://skills.sh/b/aztech-1729/telegram-skills" alt="skills.sh installs"></a>
+</p>
+
+<p align="center">
   <a href="#install">Install</a> · <a href="#try-it-in-your-agent">Try it</a> · <a href="#framework-skills">Frameworks</a> · <a href="#feature-and-product-skills">Features</a> · <a href="docs/VALIDATION.md">Validation</a> · <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
@@ -71,7 +76,7 @@ After installation, copy one of these prompts into your coding agent:
 > telegram-bot-advanced-features. Review webhook security, retry behavior,
 > duplicate updates and persistence. Fix verified issues and run offline tests.
 
-Browse more [task combinations](#common-task-bundles). See the
+Run the [local demonstrations](docs/DEMOS.md), or browse more [task combinations](#common-task-bundles). See the
 [installation guide](docs/INSTALLATION.md) for native plugins and explicit skill
 selectors.
 
@@ -364,6 +369,4 @@ renamed. Preserve the dated source registers separately from machine observation
 
 ## License
 
-The repository currently has no license file. Public visibility alone does not
-define reuse or redistribution permission. A maintainer can add the license they
-intend; this audit does not choose one on their behalf.
+[MIT](LICENSE) — for original repository content. Third-party dependencies retain their own licenses.

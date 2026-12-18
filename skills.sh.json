@@ -1,0 +1,47 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Frameworks — Bot API",
+      "skills": [
+        "telegram-bot-python-telegram-bot",
+        "telegram-bot-aiogram",
+        "telegram-bot-go-botapi",
+        "telegram-bot-javascript",
+        "telegram-bot-java",
+        "telegram-bot-dotnet",
+        "telegram-bot-php",
+        "telegram-bot-rust"
+      ]
+    },
+    {
+      "title": "MTProto",
+      "skills": [
+        "telegram-bot-telethon",
+        "telegram-bot-gotd",
+        "telegram-bot-gotd-contrib"
+      ]
+    },
+    {
+      "title": "Bot architecture and features",
+      "skills": [
+        "telegram-bot-fundamentals",
+        "telegram-bot-advanced-features",
+        "telegram-bot-recipes",
+        "telegram-bot-payments-stars",
+        "telegram-bot-rich-messaging"
+      ]
+    },
+    {
+      "title": "UI, Mini Apps and accessibility",
+      "skills": [
+        "telegram-bot-keyboards-ui",
+        "telegram-bot-miniapps",
+        "telegram-bot-miniapp-design",
+        "telegram-bot-ux",
+        "telegram-bot-accessibility"
+      ]
+    }
+  ]
+}

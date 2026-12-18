@@ -46,5 +46,4 @@ The [automation guide](docs/AUTOMATION.md) explains maintenance and generated fi
 Keep PRs focused. Maintainers review changes before merging; passing CI is not a
 claim that live Telegram delivery, payments or deployment were verified.
 
-The repository currently has no license file. Do not assume permission to
-redistribute its contents, and only submit material you have the right to share.
+By submitting a contribution, you agree to license your original contribution under the repository's [MIT license](LICENSE). Only submit material you have the right to share.
