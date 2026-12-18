@@ -1,10 +1,12 @@
-# Telethon 1.45.0 implementation guide
+# Telethon 1.x implementation guide
 
 This guide is original application guidance, not a complete protocol manual. The Python fragments below are **application patterns**: they assume an authenticated `client`, valid authorized peers, and surrounding async lifecycle. The separately linked [starter](../assets/starter/bot.py) is a complete executable script.
 
+The starter's current dependency is Telethon 1.46.0 with generated layer 233. The original 1.45.0/layer 229 source review remains dated in [sources](sources.md); it does not establish live behavior for the newer package. Run the starter's offline checks on the exact revision when upgrading.
+
 ## Authentication, sessions, and lifecycle
 
-Install `Telethon==1.45.0`; optional `cryptg` accelerates encryption when a compatible build is available. Telethon uses MTProto for both user and bot accounts, so supply `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org). A bot additionally needs `BOT_TOKEN`. Never assume a token removes the API credential requirement. Prefer PTB or aiogram for ordinary Bot API command bots; use Telethon when an existing project or required MTProto method justifies it.
+Install the bundled starter's current pin, `Telethon==1.46.0`; optional `cryptg` accelerates encryption when a compatible build is available. Telethon uses MTProto for both user and bot accounts, so supply `API_ID` and `API_HASH` from [my.telegram.org](https://my.telegram.org). A bot additionally needs `BOT_TOKEN`. Never assume a token removes the API credential requirement. Prefer PTB or aiogram for ordinary Bot API command bots; use Telethon when an existing project or required MTProto method justifies it.
 
 For an interactive **user** application, create `TelegramClient(session_path, api_id, api_hash)` inside an async entrypoint and `await client.start()`. The first authorization may ask for phone, code, and 2FA password. For a **bot**, use `await client.start(bot_token=token)`. An existing authorized session is reused: check `await client.get_me()`, account type, and expected identity before handlers or background work can act. Do not put login codes/passwords in source or logs.
 
