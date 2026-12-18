@@ -23,8 +23,8 @@ native Go, Java, .NET, PHP and Rust starter checks. See the [audit](AUDIT.md).
 | [Validate skill pack](../.github/workflows/validate.yml) | Default-branch push, pull request, manual run and Monday 04:17 UTC | Pack and behavior checks, language builds, public HTTP checks, the required `validation` gate |
 | [Refresh upstream evidence](../.github/workflows/upstream-refresh.yml) | Daily 04:37 UTC and manual run on the default branch | Observed source state, aggregate/per-skill reports, a generated-evidence PR, native pull-request validation approval and a deduplicated source-review issue when needed |
 | [Eligible dependency auto-merge](../.github/workflows/dependabot-automerge.yml) | Eligible Dependabot pull-request events | Enables protected auto-merge for verified minor/patch updates within allowed paths |
-| [Automation alerts](../.github/workflows/automation-alerts.yml) | Completion of validation/refresh runs | Records default-branch failures/recovery; keeps eligible bot PRs current with main and starts native tests |
-| [Dependabot](../.github/dependabot.yml) | Weekly | Dependency PRs for pip, npm, Go modules, Maven, NuGet, Composer, Cargo and GitHub Actions |
+| [Automation alerts](../.github/workflows/automation-alerts.yml) | Completion of validation/refresh runs | Records default-branch failures/recovery; keeps eligible bot PRs current with main, starts native tests and publishes new validated native plugin versions |
+| [Dependabot](../.github/dependabot.yml) | Daily | Dependency PRs for pip, npm, Go modules, Maven, NuGet, Composer, Cargo and GitHub Actions |
 
 GitHub workflow times are UTC. The [Actions history](https://github.com/Aztech-1729/telegram-skills/actions)
 records actual execution. The [validation record](VALIDATION.md) links a successful
@@ -38,7 +38,7 @@ GitHub keyring sign-ins; it stores no personal access token or AI API key in thi
 pack. The computer must be awake and Codex running for this stage. GitHub source
 refreshes, Dependabot and hosted checks continue independently when the desktop
 agent is unavailable. The heartbeat is a local Codex setting and is not installed
-by cloning this repository.
+by cloning this repository. A separately configured scheduled cloud maintenance task can perform focused GitHub updates without a running desktop, subject to its connector access and the same review and merge rules.
 
 The agent handles pending documentation semantics, compatible major upgrades,
 failed or conflicted bot PRs and default-branch validation failures. It also
@@ -140,7 +140,7 @@ it does not use an administrator bypass.
 
 ## Dependency updates
 
-Dependabot checks eight ecosystems weekly. Routine Python updates are grouped
+Dependabot checks eight ecosystems daily. Routine Python updates are grouped
 across manifests to keep related pins together and reduce adjacent-line conflicts.
 Pull requests run the complete validation; only default-branch pushes trigger an
 additional push run, avoiding duplicate builds for each update branch.
@@ -168,6 +168,10 @@ The required validation includes native manifest checks and real installation
 checks in temporary projects. A passing installer check verifies complete
 resources and local routes, not every supported agent's runtime or a live bot.
 
+## Release publishing
+
+After a successful main push validation, the automation alerts workflow publishes a GitHub release for a matching stable native plugin version if no release or tag already exists. It targets the exact validated current main commit and never overwrites existing tags or releases. Source-only observations and documentation-only changes do not bump native plugin versions. Live behavior remains separately verified.
+
 ## Permissions and secrets
 
 | Workflow | Token permissions | Boundary |
@@ -176,6 +180,7 @@ resources and local routes, not every supported agent's runtime or a live bot.
 | Source refresh | Job-level `contents`, `pull-requests`, `actions` and `issues`: write; no default permissions | Trusted default-branch checkout; publishing token is passed only to the publishing step |
 | Dependabot auto-merge | Job-level `contents` and `pull-requests`: write; no default permissions | Verifies metadata and allowed diffs without checking out PR code |
 | Update maintenance | Job-level `contents`, `pull-requests` and `actions`: write | Trusted main; only already eligible, auto-merge-enabled bot PRs are updated |
+| Release publisher | Job-level `contents: write` | Exact successful main push, matching manifests and new immutable version tag |
 | Failure alerts | `contents: read`, `issues: write`, `actions: read` | Uses trusted default-branch code and workflow metadata, not PR artifacts or code |
 
 Repository settings must permit Actions to create pull requests and use the
