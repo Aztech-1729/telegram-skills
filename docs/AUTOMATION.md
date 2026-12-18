@@ -20,7 +20,7 @@ native Go, Java, .NET, PHP and Rust starter checks. See the [audit](AUDIT.md).
 
 | Workflow | Trigger | Result |
 |---|---|---|
-| [Validate skill pack](../.github/workflows/validate.yml) | Default-branch push, pull request, manual run and Monday 04:17 UTC | Pack and behavior checks, language builds, public HTTP checks, optional default-branch `getMe` and the required `validation` gate |
+| [Validate skill pack](../.github/workflows/validate.yml) | Default-branch push, pull request, manual run and Monday 04:17 UTC | Pack and behavior checks, language builds, public HTTP checks, the required `validation` gate |
 | [Refresh upstream evidence](../.github/workflows/upstream-refresh.yml) | Daily 04:37 UTC and manual run on the default branch | Observed source state, aggregate/per-skill reports, a generated-evidence PR, native pull-request validation approval and a deduplicated source-review issue when needed |
 | [Eligible dependency auto-merge](../.github/workflows/dependabot-automerge.yml) | Eligible Dependabot pull-request events | Enables protected auto-merge for verified minor/patch updates within allowed paths |
 | [Automation alerts](../.github/workflows/automation-alerts.yml) | Completion of validation/refresh runs | Records default-branch failures/recovery; keeps eligible bot PRs current with main and starts native tests |
@@ -183,14 +183,7 @@ declared token permissions. Auto-merge and the required `validation` branch chec
 must remain enabled. Organization or repository policy changes can block a run;
 the workflow logs and failure issue identify that condition.
 
-`TELEGRAM_TEST_BOT_TOKEN` is the only optional Telegram credential. Keep it in
-GitHub Actions repository secrets and use a dedicated test bot. It is provided
-only to the read-only authentication step on the default branch, never to
-pull-request runs or dispatches on another branch. That step calls only `getMe`;
-it does not send messages, make payments, read chat history or change webhooks.
-Without the secret the step explicitly skips. The desktop agent reports a
-revoked, expired or invalid credential; the account owner must restore access.
-The agent does not read secret values from GitHub or copy them into its prompt.
+CI does not authenticate Telegram bots or require Telegram credentials. Live bot verification is a separate maintainer task.
 
 ## Review and clear a pending source change
 

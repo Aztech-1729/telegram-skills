@@ -62,10 +62,7 @@ counts. The active workflow reports the current results.
 ## Scope
 
 Offline checks use synthetic updates, fake transports and temporary databases.
-Hosted validation additionally checks public documentation/package endpoints and,
-on the default branch when configured, authenticates a dedicated Telegram test bot
-with read-only `getMe`. It does not register webhooks, purchase Stars, send messages,
-read chat history or call OpenAI. A successful build or check does not establish
+Hosted validation additionally checks public documentation/package endpoints. It does not authenticate Telegram bots, register webhooks, purchase Stars, send messages, read chat history or call OpenAI. A successful build or check does not establish
 live Telegram rendering, delivery, deployment or production readiness.
 
 ## Hosted validation
@@ -91,11 +88,7 @@ and count are reported by the workflow rather than fixed here.
 | Telegram | `getMe` authenticated the dedicated test bot without sending messages or changing bot state |
 | Required gate | The final `validation` job confirmed that every applicable job succeeded |
 
-Pull requests do not receive `TELEGRAM_TEST_BOT_TOKEN`. The Telegram job is skipped
-outside the default branch and on pull requests. When the secret is absent, its
-script reports an explicit skip; a malformed token or failed authentication fails
-the job. The final gate permits the deliberately skipped job, so a green badge
-alone is not evidence that authenticated Telegram checks ran. Inspect its summary.
+The historical run above included a live bot check. Current CI no longer performs authenticated Telegram checks; its final gate requires every configured job to succeed.
 
 ## Local checks
 
@@ -175,18 +168,7 @@ capability. Daily source monitoring separately compares normalized content hashe
 and release versions; see [upstream status](UPSTREAM_STATUS.md) and the
 [automation guide](AUTOMATION.md).
 
-For the optional authentication check, configure `TELEGRAM_TEST_BOT_TOKEN` as an
-Actions repository secret containing a dedicated test-bot token, then run the
-validation workflow on the default branch. No token belongs in a file or command
-argument. Locally, the same script reads only its environment:
-
-```sh
-python scripts/telegram_smoke.py
-```
-
-The smoke check calls only `getMe` and does not log credentials or bot identity.
-An expired or revoked secret needs replacement; an unavailable service can cause
-a failure without any code regression.
+Authenticated Telegram verification is outside CI and must be performed separately when needed.
 
 ## Remaining live checks
 

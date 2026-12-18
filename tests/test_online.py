@@ -8,7 +8,6 @@ from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from check_online import Target, check, fetch, retry_delay
-from telegram_smoke import validate_response
 
 
 class Response:
@@ -63,10 +62,6 @@ class OnlineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Empty response"):
             fetch("https://example.test", opener=lambda *a, **kw: Response(b" "))
 
-    def test_bot_identity_required(self):
-        self.assertTrue(validate_response({"ok": True, "result": {"id": 1, "is_bot": True}}))
-        for data in [{"ok": False}, {"ok": True, "result": {"id": True, "is_bot": True}}, {"ok": True, "result": {"id": 1, "is_bot": False}}]:
-            self.assertFalse(validate_response(data))
 
 
 if __name__ == "__main__":
