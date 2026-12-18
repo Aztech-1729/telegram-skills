@@ -290,14 +290,49 @@ def alert(event_path):
               "Inspect the failing job and rerun after the cause is fixed. This issue closes after a successful default-branch run.")
 
 
+def release(event_path):
+    """Publish a new matching plugin version from the exact validated main commit."""
+    run = json.loads(Path(event_path).read_text(encoding="utf-8"))["workflow_run"]
+    if (run["repository"]["full_name"] != REPO or run["name"] != "Validate skill pack"
+            or run["conclusion"] != "success" or run["head_branch"] != "main"
+            or run["event"] != "push" or run.get("path") != ".github/workflows/validate.yml"
+            or run.get("head_repository", {}).get("full_name") != REPO):
+        return
+    sha = run["head_sha"]
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise RuntimeError("Invalid release revision")
+    branch = api(f"repos/{REPO}/branches/main")
+    if branch["commit"]["sha"] != sha:
+        return  # A later main commit needs its own successful validation.
+    if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip() != sha:
+        return
+    protected()
+    versions = [json.loads((ROOT / path).read_text(encoding="utf-8"))["version"]
+                for path in (".codex-plugin/plugin.json", ".claude-plugin/plugin.json")]
+    if versions[0] != versions[1] or not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", versions[0]):
+        raise RuntimeError("Native plugin versions must match and be stable")
+    tag = "v" + versions[0]
+    if api(f"repos/{REPO}/releases/tags/{tag}", missing=True) is not None:
+        return
+    if api(f"repos/{REPO}/git/ref/tags/{tag}", missing=True) is not None:
+        raise RuntimeError("Release tag already exists without a release; review manually")
+    # Never move or delete a tag. Publish only the immutable validated commit.
+    api(f"repos/{REPO}/releases", "POST", {
+        "tag_name": tag, "target_commitish": sha, "name": f"Telegram Skills {tag}",
+        "draft": False, "prerelease": False, "generate_release_notes": True,
+        "body": "Published from a successful default-branch validation. "
+                "Live Telegram authentication, delivery, payments and deployment require separate testing.",
+    })
+
+
 def main():
     if os.environ.get("GITHUB_REPOSITORY") != REPO:
         raise RuntimeError("This publisher is restricted to its configured repository")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["publish", "alert", "maintain"])
+    parser.add_argument("command", choices=["publish", "alert", "maintain", "release"])
     parser.add_argument("path", type=Path)
     args = parser.parse_args()
-    {"publish": publish, "alert": alert, "maintain": maintain_updates}[args.command](args.path)
+    {"publish": publish, "alert": alert, "maintain": maintain_updates, "release": release}[args.command](args.path)
 
 
 if __name__ == "__main__":

@@ -8,8 +8,7 @@ updates:
       - /telegram-bot-telethon/assets/starter
       - /telegram-bot-recipes/assets
     schedule:
-      interval: weekly
-      day: monday
+      interval: daily
       time: '03:17'
       timezone: Etc/UTC
     open-pull-requests-limit: 5
@@ -25,7 +24,7 @@ updates:
       - /
       - /telegram-bot-javascript/assets/starter
     schedule:
-      interval: weekly
+      interval: daily
     open-pull-requests-limit: 3
     groups:
       routine:
@@ -39,7 +38,7 @@ updates:
       - /telegram-bot-gotd/assets/echo
       - /telegram-bot-gotd-contrib/assets/reliable-echo
     schedule:
-      interval: weekly
+      interval: daily
     open-pull-requests-limit: 5
     groups:
       routine:
@@ -48,7 +47,7 @@ updates:
   - package-ecosystem: maven
     directory: /telegram-bot-java/assets/echo
     schedule:
-      interval: weekly
+      interval: daily
     open-pull-requests-limit: 3
     groups:
       routine:
@@ -57,7 +56,7 @@ updates:
   - package-ecosystem: nuget
     directory: /telegram-bot-dotnet/assets/starter
     schedule:
-      interval: weekly
+      interval: daily
     open-pull-requests-limit: 3
     groups:
       routine:
@@ -66,7 +65,7 @@ updates:
   - package-ecosystem: composer
     directory: /telegram-bot-php/assets/starter
     schedule:
-      interval: weekly
+      interval: daily
     open-pull-requests-limit: 3
     groups:
       routine:
@@ -75,7 +74,7 @@ updates:
   - package-ecosystem: cargo
     directory: /telegram-bot-rust/assets/echo
     schedule:
-      interval: weekly
+      interval: daily
     open-pull-requests-limit: 3
     groups:
       routine:
@@ -84,7 +83,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
     open-pull-requests-limit: 3
     groups:
       routine:
