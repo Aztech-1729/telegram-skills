@@ -13,7 +13,7 @@ Use with the fundamentals guide for HTTP bots written in Go. For Go user-account
 - Read [the framework guide](references/guide.md) for the selected library, handler and webhook wiring, media, error handling, and migration differences.
 - Check [the dated source record](references/sources.md) before using a version-sensitive method. A Bot API release and a Go library release are separate compatibility decisions.
 - Complete configuration, callback authorization, durable business state, and update ownership before running a bot. Use one polling receiver or a coordinated webhook deployment per token.
-- At go-telegram/bot v1.27.0, the native webhook handler logs rejected secrets/JSON but returns implicit HTTP 200. Supply explicit HTTP validation, bounded request bodies and the required acknowledgment policy around it; its queue is process memory.
+- The go-telegram/bot starter pins v1.32.0. Its webhook receiver still returns implicit HTTP 200 for invalid secrets or malformed JSON, but valid updates without an active worker run can receive HTTP 503. Use explicit HTTP validation, body bounds and durable acknowledgment where required; worker handoff is not durable processing.
 - Validate compilation and relevant update behavior with a fake client or fixture before live integration. Report compilation separately from Telegram integration tests.
 
 ## Starters

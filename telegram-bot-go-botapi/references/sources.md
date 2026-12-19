@@ -6,7 +6,7 @@
 
 | Module | Example pin | Release timestamp observed | Module Go directive | Pin review |
 | --- | --- | --- | --- | --- |
-| github.com/go-telegram/bot | v1.27.0 | 2026-09-11 | 1.18 | 2026-10-03 |
+| github.com/go-telegram/bot | v1.32.0 | 2026-12-14 | 1.18 | Focused lifecycle and command review; see below |
 | github.com/PaulSonOfLars/gotgbot/v2 | v2.0.0-rc.37 (prerelease) | 2026-10-17 | 1.24 | 2026-10-18 |
 | github.com/go-telegram-bot-api/telegram-bot-api/v5 | v5.5.1 | 2021-12-13 | 1.16 | 2026-10-03 |
 
@@ -50,3 +50,7 @@ Compared the rc.36 and rc.37 module sources obtained through the official Go pro
 Other rc.36 applications need a scoped migration check: `EditEphemeralMessageText` and its context variant now take `Text` or `RichMessage` in the options; `CanManageTags` changes from pointer to bool in the affected rights/member structs, and custom `GetCanManageTags` helpers are removed. Unknown discriminator variants retain raw JSON, while merged accessors can return empty values. The guide records the resulting authorization and feature-support limits.
 
 Regenerated the starter's go.sum with `go mod tidy`. With **Go 1.27.0 on Windows**, `go mod download`, `go mod verify`, `go build -p 2 ./...`, and `go test -p 2 ./...` passed against rc.37. This starter has no test files: the result establishes checksum/build compatibility, not routing or live-delivery behavior. No constructor, polling, Bot API call, or starter binary was executed.
+
+## Focused go-telegram/bot source inspection — 2026-12-19
+
+The current starter already pins v1.32.0. The [official changelog](https://github.com/go-telegram/bot/blob/v1.32.0/CHANGELOG.md), [client](https://github.com/go-telegram/bot/blob/v1.32.0/bot.go), [options](https://github.com/go-telegram/bot/blob/v1.32.0/options.go), [receiver](https://github.com/go-telegram/bot/blob/v1.32.0/webhook_handler.go) and [matcher](https://github.com/go-telegram/bot/blob/v1.32.0/handlers.go) establish the scoped changes described in the guide. v1.30.0 changed receiver handoff and polling shutdown; v1.31.0 changed the getMe result and addressed-command matching; v1.32.0 added configurable shutdown grace. The [module directive](https://github.com/go-telegram/bot/blob/v1.32.0/go.mod) remains Go 1.18. The echo does not call GetMe directly and now opts into a bounded grace period. The original v1.27.0 observations remain historical; this inspection does not certify the complete newer SDK or acknowledge pending source hashes. The new offline regression checks require native PR validation; no live Telegram interaction was performed.

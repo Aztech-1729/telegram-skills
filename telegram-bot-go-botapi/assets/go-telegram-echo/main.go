@@ -6,6 +6,7 @@ import (
 	"log"
 	"os"
 	"os/signal"
+	"time"
 
 	"github.com/go-telegram/bot"
 	"github.com/go-telegram/bot/models"
@@ -19,7 +20,7 @@ func main() {
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer cancel()
 
-	b, err := bot.New(token, bot.WithErrorsHandler(func(err error) {
+	b, err := bot.New(token, bot.WithShutdownGrace(5*time.Second), bot.WithErrorsHandler(func(err error) {
 		log.Printf("update receiver: %v", err)
 	}))
 	if err != nil {

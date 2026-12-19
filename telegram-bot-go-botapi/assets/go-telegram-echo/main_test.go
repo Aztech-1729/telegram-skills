@@ -13,7 +13,7 @@ import (
 )
 
 // This checks the pinned SDK's receiver, using no Bot API requests or polling.
-// In particular, SDK rejection is NOT an HTTP 4xx response in v1.27.0.
+// In v1.32.0, secret/JSON rejection still returns implicit HTTP 200.
 func TestWebhookReceiverBoundaries(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
@@ -63,7 +63,26 @@ func TestWebhookReceiverBoundaries(t *testing.T) {
 	}
 	req := httptest.NewRequest(http.MethodPost, "/updates", strings.NewReader(`{"update_id":2,"message":{"message_id":3,"date":1,"chat":{"id":10,"type":"private"},"text":"hello"}}`))
 	req.Header.Set("X-Telegram-Bot-Api-Secret-Token", "offline-secret")
-	b.WebhookHandler().ServeHTTP(httptest.NewRecorder(), req)
+	// StartWebhook may not have registered its run yet. A 503 means no
+	// handoff occurred; retry only this explicit rejection with a fresh body.
+	deadline := time.Now().Add(time.Second)
+	for {
+		response := httptest.NewRecorder()
+		b.WebhookHandler().ServeHTTP(response, req)
+		if response.Code == http.StatusOK {
+			break
+		}
+		if response.Code != http.StatusServiceUnavailable || time.Now().After(deadline) {
+			t.Fatalf("accepted update: unexpected HTTP %d", response.Code)
+		}
+		select {
+		case <-errorsSeen:
+		default:
+		}
+		time.Sleep(time.Millisecond)
+		req = httptest.NewRequest(http.MethodPost, "/updates", strings.NewReader(`{"update_id":2,"message":{"message_id":3,"date":1,"chat":{"id":10,"type":"private"},"text":"hello"}}`))
+		req.Header.Set("X-Telegram-Bot-Api-Secret-Token", "offline-secret")
+	}
 	select {
 	case update := <-updates:
 		if update.ID != 2 || update.Message == nil || update.Message.Text != "hello" {
@@ -104,5 +123,80 @@ func TestCommandEntityMatchingRequiresExplicitMentionPolicy(t *testing.T) {
 	}})
 	if selected != "mentioned" {
 		t.Fatalf("explicit mention route selected %q", selected)
+	}
+}
+
+// A valid request without a running webhook worker must not be acknowledged.
+func TestWebhookWithoutRunningReceiverReturns503(t *testing.T) {
+	b, err := bot.New("123456:offline-placeholder", bot.WithSkipGetMe(),
+		bot.WithWebhookSecretToken("offline-secret"),
+		bot.WithErrorsHandler(func(error) {}),
+		bot.WithDefaultHandler(func(context.Context, *bot.Bot, *models.Update) {
+			t.Error("update reached handler without an active receiver")
+		}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	req := httptest.NewRequest(http.MethodPost, "/updates", strings.NewReader(`{"update_id":42}`))
+	req.Header.Set("X-Telegram-Bot-Api-Secret-Token", "offline-secret")
+	response := httptest.NewRecorder()
+	b.WebhookHandler().ServeHTTP(response, req)
+	if response.Code != http.StatusServiceUnavailable {
+		t.Fatalf("got HTTP %d, want 503 for unavailable receiver", response.Code)
+	}
+}
+
+func TestShutdownGraceKeepsDispatchedHandlerContextAlive(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	started := make(chan context.Context, 1)
+	release := make(chan struct{})
+	b, err := bot.New("123456:offline-placeholder", bot.WithSkipGetMe(),
+		bot.WithShutdownGrace(5*time.Second), bot.WithErrorsHandler(func(error) {}),
+		bot.WithDefaultHandler(func(handlerCtx context.Context, _ *bot.Bot, _ *models.Update) {
+			started <- handlerCtx
+			<-release
+		}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer close(release)
+	done := make(chan struct{})
+	go func() { b.StartWebhook(ctx); close(done) }()
+	deadline := time.Now().Add(time.Second)
+	for {
+		req := httptest.NewRequest(http.MethodPost, "/updates", strings.NewReader(`{"update_id":43}`))
+		response := httptest.NewRecorder()
+		b.WebhookHandler().ServeHTTP(response, req)
+		if response.Code == http.StatusOK {
+			break
+		}
+		if response.Code != http.StatusServiceUnavailable || time.Now().After(deadline) {
+			t.Fatalf("webhook startup: HTTP %d", response.Code)
+		}
+		time.Sleep(time.Millisecond)
+	}
+	var handlerCtx context.Context
+	select {
+	case handlerCtx = <-started:
+	case <-time.After(time.Second):
+		t.Fatal("handler did not start")
+	}
+	cancel()
+	// Cancellation should stop the receiver, not immediately cancel this
+	// dispatched handler's context. Check a fresh request is rejected first.
+	req := httptest.NewRequest(http.MethodPost, "/updates", strings.NewReader(`{"update_id":44}`))
+	response := httptest.NewRecorder()
+	b.WebhookHandler().ServeHTTP(response, req)
+	if response.Code != http.StatusServiceUnavailable {
+		t.Fatalf("post-cancellation webhook: HTTP %d", response.Code)
+	}
+	if err := handlerCtx.Err(); err != nil {
+		t.Fatalf("handler context canceled before grace: %v", err)
+	}
+	select {
+	case <-done:
+		t.Fatal("receiver returned before dispatched handler finished")
+	default:
 	}
 }

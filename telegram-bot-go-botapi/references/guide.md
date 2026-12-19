@@ -1,6 +1,6 @@
 # Go HTTP frameworks: implementation reference
 
-Checked on **2026-10-03**, with a focused gotgbot rc.37 review on **2026-10-18**. Read [sources.md](sources.md) for pinned versions and source scope.
+Original review **2026-10-03**, with a focused gotgbot rc.37 review on **2026-10-18**. The go-telegram/bot starter now pins v1.32.0; see the focused lifecycle and command-matching notes below. Read [sources.md](sources.md) for the scope of each review.
 
 ## Contents
 
@@ -10,7 +10,7 @@ Selection and installation; starter applications; handlers and middleware; messa
 
 | Library | Appropriate fit | Compatibility decision |
 | --- | --- | --- |
-| go-telegram/bot | A framework with context-aware requests, matching, and middleware | Starter pins v1.27.0; examine its generated models for the exact feature. |
+| go-telegram/bot | A framework with context-aware requests, matching, and middleware | Starter pins v1.32.0; examine its generated models for the exact feature. |
 | gotgbot/v2 | Updater/dispatcher structure, filters, handler groups, conversations | Starter pins v2.0.0-rc.37; this is a release candidate. Do not equate the current branch with that tag. |
 | go-telegram-bot-api/v5 | Existing thin-binding applications with explicit routing | Starter pins v5.5.1, a 2021 release. New Bot API fields can be absent. |
 | gotd/td | User accounts or an MTProto-specific requirement | Separate protocol and credential/session workflow; use the gotd skill. |
@@ -20,7 +20,7 @@ Both modern HTTP alternatives generate or maintain typed Bot API surfaces. Gener
 In an application module, install only the selected library:
 
 ```bash
-go get github.com/go-telegram/bot@v1.27.0
+go get github.com/go-telegram/bot@v1.32.0
 # Alternative:
 go get github.com/PaulSonOfLars/gotgbot/v2@v2.0.0-rc.37
 # Existing classic integration:
@@ -31,7 +31,7 @@ Keep go.mod and go.sum in application source control. The module directives at t
 
 ## 2. Original starter applications
 
-- [go-telegram/bot echo](../assets/go-telegram-echo/main.go) with [go.mod](../assets/go-telegram-echo/go.mod): custom update predicate, checked send errors, and signal context.
+- [go-telegram/bot echo](../assets/go-telegram-echo/main.go) with [go.mod](../assets/go-telegram-echo/go.mod): custom update predicate, checked send errors, signal context and a five-second handler shutdown grace.
 - [gotgbot echo](../assets/gotgbot-echo/main.go) with [go.mod](../assets/gotgbot-echo/go.mod): imported handlers/filter packages, bounded dispatcher concurrency, error hook, and updater lifecycle.
 - [classic v5 echo](../assets/classic-echo/main.go) with [go.mod](../assets/classic-echo/go.mod): explicit update-channel loop and shutdown; a custom HTTP client redacts URL and nested transport-error text before the SDK can log them. The bot credential belongs in the request path, so sanitizing only your own logger is insufficient. Error identity remains available through errors.Is/As for inspection; avoid logging unwrapped sensitive details or enabling raw debug output.
 
@@ -43,14 +43,14 @@ These starters echo text only. They do not implement a shop, durable workflow, c
 
 A handler receives `context.Context`, `*bot.Bot`, and `*models.Update`. The update's message/callback fields are optional. Check the variant before dereferencing.
 
-Use `RegisterHandler` for text or callback-data matching and `RegisterHandlerMatchFunc` for arbitrary predicates. Entity-based command matching accepts arguments after the command, but at v1.27.0 **does not strip an @botname mention**:
+Use `RegisterHandler` for text or callback-data matching and `RegisterHandlerMatchFunc` for arbitrary predicates. Entity-based command matching accepts arguments after the command. In v1.32.0, bare command patterns also recognize mentions matching the bot's known usernames after a successful `GetMe`:
 
 ```go
 b.RegisterHandler(bot.HandlerTypeMessageText, "start", bot.MatchTypeCommandStartOnly, startHandler)
 b.RegisterHandler(bot.HandlerTypeCallbackQueryData, "page:", bot.MatchTypePrefix, pageHandler)
 ```
 
-These registration fragments assume existing handler functions with the declared signature. For `/start@YourBot`, explicitly register `start@YourBot` or implement a command-entity parser that validates the mention against the current bot. Do not accept another bot's addressed command. Telegram entity offsets/lengths are UTF-16 units; a general parser cannot blindly slice Go UTF-8 bytes. Exact, prefix, contains, command, and regexp matching have distinct semantics; inspect the chosen tag's handler implementation before relying on match order.
+These registration fragments assume existing handler functions with the declared signature. With `WithSkipGetMe()`, the bare pattern does not recognize addressed commands until `GetMe` successfully populates the username cache. Use an offline fixture or explicit verified mention policy when identity discovery is skipped. Do not accept another bot's addressed command. Telegram entity offsets/lengths are UTF-16 units; a general parser cannot blindly slice Go UTF-8 bytes. Exact, prefix, contains, command, and regexp matching have distinct semantics; inspect the chosen tag's handler implementation before relying on match order. Since v1.31.0, `GetMe` returns `*models.BotFullInfo`, not `*models.User`; update typed callers accordingly. Bot API 10.5 callback settings can also cause a callback from the bot's own message to contain `inline_message_id` rather than `message`.
 
 Use `WithDefaultHandler` for a fallback, `WithAllowedUpdates` for receiver filtering, and `WithErrorsHandler` for framework errors. `WithMiddlewares` accepts wrappers around HandlerFunc. Handle both returns from `bot.New`:
 
@@ -107,7 +107,7 @@ The classic README's webhook example embeds the token in the URL. Prefer a separ
 
 For go-telegram/bot, configure `WithWebhookSecretToken(secret)` at construction. Supply the same secret in SetWebhookParams. Run `go b.StartWebhook(ctx)` and mount a validated HTTP adapter around `b.WebhookHandler()` on the intended route.
 
-At **v1.27.0**, the native handler logs wrong/missing configured secrets and malformed JSON, then returns without writing a response: HTTP servers ordinarily return **200**. It reads the whole request body and enqueues accepted updates in process memory. Add method/header validation with explicit 4xx responses, a body limit (`http.MaxBytesReader` or an equivalent proxy/application boundary), and request deadlines before delegation. Reject invalid JSON without recording its raw body. If accepted work must survive a crash, persist the update/inbox before acknowledging and dispatch it from an application worker; the native queue alone cannot establish that contract. [Pinned receiver source](https://github.com/go-telegram/bot/blob/v1.27.0/webhook_handler.go).
+At **v1.32.0**, the native handler still returns implicit **200** for wrong/missing configured secrets or malformed JSON, and logs malformed request bodies through its error hook. A body-read failure returns **400**. For valid updates it returns **200** after worker handoff, or **503** if no active webhook run can accept the update before cancellation/shutdown. Add method/header validation with explicit 4xx responses, a body limit (`http.MaxBytesReader` or an equivalent proxy/application boundary), and request deadlines before delegation. Reject invalid JSON before delegation without recording its raw body. If accepted work must survive a crash, persist the update/inbox before acknowledging and dispatch it from an application worker; the worker handoff is not a durable business acknowledgment. [Pinned receiver source](https://github.com/go-telegram/bot/blob/v1.32.0/webhook_handler.go).
 
 StartWebhook accepts the context; it does not itself listen on a port. The application must provide:
 
@@ -118,6 +118,8 @@ StartWebhook accepts the context; it does not itself listen on a port. The appli
 5. A deployment plan for setWebhook/deleteWebhook and pending updates.
 
 Avoid starting polling for the same token. Do not delete pending updates automatically during an ordinary restart; select that behavior only when discarding them is intentional.
+
+Since v1.30.0, polling resumes from the first undispatched update; later updates in the batch may be delivered again. Since v1.32.0, `bot.WithShutdownGrace(d)` with a positive duration allows already-dispatched handlers to finish with a live context until the grace expires, then cancels their context and allows the receiver to return. The default cancels handler contexts immediately and waits for handlers to return. The echo selects five seconds; keep operation deadlines and idempotency because this grace neither stops uncooperative goroutines nor guarantees delivery. With asynchronous handlers, a worker count alone does not bound handler concurrency.
 
 For gotgbot use the chosen release's WebhookOpts and upstream webhook sample. Classic v5 can decode webhook updates with its HTTP helpers, but route/security and new setWebhook fields remain application responsibilities.
 
@@ -135,7 +137,7 @@ Preserve update semantics, filters, callback routes, deadlines, parse modes, fil
 
 For offline verification: build the selected asset/application, use captured Update fixtures for routing, and fake the outgoing client for sends and callback answers. For webhook verification: test malformed JSON, incorrect/missing secret, and shutdown locally. A build alone does not validate live delivery or Telegram's permissions.
 
-[The go-telegram offline tests](../assets/go-telegram-echo/main_test.go), run with `go test ./...` in that asset directory, exercise the actual pinned SDK's command-mention and webhook rejection/dispatch/worker-stop behavior. They deliberately skip getMe and never poll or send. The tests document the receiver's implicit-200 limit; they do not certify an application's outer HTTP adapter.
+[The go-telegram offline tests](../assets/go-telegram-echo/main_test.go), run with `go test ./...` in that asset directory, exercise the actual pinned SDK's command-mention and webhook rejection/dispatch/worker-stop behavior. They deliberately skip getMe and never poll or send. The tests document the receiver's implicit-200 limit, rejection of valid updates without an active receiver, and shutdown behavior; they do not certify an application's outer HTTP adapter.
 
 ## 10. Diagnose the boundary that failed
 
