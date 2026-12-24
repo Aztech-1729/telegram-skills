@@ -1,8 +1,8 @@
 # Upstream source status
 
-Last attempted check: **2026-12-23T11:45:42Z**.
+Last attempted check: **2026-12-24T11:52:16Z**.
 
-280 sources: 275 unchanged, 5 changed this run, 0 newly observed, 0 unavailable.
+280 sources: 276 unchanged, 4 changed this run, 0 newly observed, 0 unavailable.
 
 This generated report checks the official source ledgers and configured release feeds. A successful fetch establishes an observed content hash. It does **not** certify that a person or agent reviewed the content, that the guides support the new release, or that examples were tested against it.
 
@@ -82,24 +82,24 @@ Versions below are upstream observations, not upgraded or certified example depe
 
 | Feed | Observed versions (gotgbot includes release candidates) | Last successful check |
 | --- | --- | --- |
-| [https://api.github.com/repos/PaulSonOfLars/gotgbot/releases?per_page=10](https://api.github.com/repos/PaulSonOfLars/gotgbot/releases?per_page=10) | v2.0.0-rc.37, v2.0.0-rc.36, v2.0.0-rc.35, v2.0.0-rc.34, v2.0.0-rc.33 | 2026-12-23T11:45:42Z |
-| [https://api.github.com/repos/go-telegram/bot/releases?per_page=10](https://api.github.com/repos/go-telegram/bot/releases?per_page=10) | v1.32.0, v1.31.1, v1.31.0, v1.30.0, v1.29.0 | 2026-12-23T11:45:42Z |
-| [https://api.github.com/repos/gotd/contrib/releases?per_page=10](https://api.github.com/repos/gotd/contrib/releases?per_page=10) | v0.26.0, v0.25.0, v0.24.0, v0.23.0, v0.22.0 | 2026-12-23T11:45:42Z |
-| [https://api.github.com/repos/gotd/td/releases?per_page=10](https://api.github.com/repos/gotd/td/releases?per_page=10) | v0.180.0, v0.179.0, v0.178.3, v0.178.2, v0.178.1 | 2026-12-23T11:45:42Z |
-| [https://api.github.com/repos/irazasyed/telegram-bot-sdk/releases?per_page=10](https://api.github.com/repos/irazasyed/telegram-bot-sdk/releases?per_page=10) | v3.16.0, v3.15.0, v3.14.0, v3.13.0, v3.12.0 | 2026-12-23T11:45:42Z |
-| [https://api.github.com/repos/pengrad/java-telegram-bot-api/releases?per_page=10](https://api.github.com/repos/pengrad/java-telegram-bot-api/releases?per_page=10) | 10.4.1, 10.4.0, 10.3.0, 10.1.0, 10.0.0 | 2026-12-23T11:45:42Z |
-| [https://api.github.com/repos/php-telegram-bot/core/releases?per_page=10](https://api.github.com/repos/php-telegram-bot/core/releases?per_page=10) | 0.86.0, 0.85.1, 0.85.0, 0.84.0, 0.83.1 | 2026-12-23T11:45:42Z |
-| [https://api.github.com/repos/rubenlagus/TelegramBots/releases?per_page=10](https://api.github.com/repos/rubenlagus/TelegramBots/releases?per_page=10) | v10.4.0, v10.3.0, v10.2.1, v10.2.0, v10.1.1 | 2026-12-23T11:45:42Z |
-| [https://api.github.com/repos/teloxide/teloxide/releases?per_page=10](https://api.github.com/repos/teloxide/teloxide/releases?per_page=10) | v0.17.0, v0.16.0, v0.15.0, v0.14.1, v0.14.0 | 2026-12-23T11:45:42Z |
-| [https://api.nuget.org/v3-flatcontainer/telegram.bot/index.json](https://api.nuget.org/v3-flatcontainer/telegram.bot/index.json) | 22.10.5.2, 22.10.5.1, 22.10.5, 22.10.4, 22.10.3.4 | 2026-12-23T11:45:42Z |
-| [https://crates.io/api/v1/crates/teloxide](https://crates.io/api/v1/crates/teloxide) | 0.17.0 | 2026-12-23T11:45:42Z |
-| [https://pypi.org/pypi/Telethon/json](https://pypi.org/pypi/Telethon/json) | 1.46.0 | 2026-12-23T11:45:42Z |
-| [https://pypi.org/pypi/aiogram/json](https://pypi.org/pypi/aiogram/json) | 3.34.0 | 2026-12-23T11:45:42Z |
-| [https://pypi.org/pypi/python-telegram-bot/json](https://pypi.org/pypi/python-telegram-bot/json) | 22.8 | 2026-12-23T11:45:42Z |
-| [https://registry.npmjs.org/grammy/latest](https://registry.npmjs.org/grammy/latest) | 1.48.0 | 2026-12-23T11:45:42Z |
-| [https://registry.npmjs.org/skills/latest](https://registry.npmjs.org/skills/latest) | 1.12.2 | 2026-12-23T11:45:42Z |
-| [https://registry.npmjs.org/telegraf/latest](https://registry.npmjs.org/telegraf/latest) | 4.16.3 | 2026-12-23T11:45:42Z |
-| [https://repo.packagist.org/p2/irazasyed/telegram-bot-sdk.json](https://repo.packagist.org/p2/irazasyed/telegram-bot-sdk.json) | v3.16.0, v3.15.0, v3.14.0, v3.13.0, v3.12.0 | 2026-12-23T11:45:42Z |
+| [https://api.github.com/repos/PaulSonOfLars/gotgbot/releases?per_page=10](https://api.github.com/repos/PaulSonOfLars/gotgbot/releases?per_page=10) | v2.0.0-rc.37, v2.0.0-rc.36, v2.0.0-rc.35, v2.0.0-rc.34, v2.0.0-rc.33 | 2026-12-24T11:52:16Z |
+| [https://api.github.com/repos/go-telegram/bot/releases?per_page=10](https://api.github.com/repos/go-telegram/bot/releases?per_page=10) | v1.32.0, v1.31.1, v1.31.0, v1.30.0, v1.29.0 | 2026-12-24T11:52:16Z |
+| [https://api.github.com/repos/gotd/contrib/releases?per_page=10](https://api.github.com/repos/gotd/contrib/releases?per_page=10) | v0.26.0, v0.25.0, v0.24.0, v0.23.0, v0.22.0 | 2026-12-24T11:52:16Z |
+| [https://api.github.com/repos/gotd/td/releases?per_page=10](https://api.github.com/repos/gotd/td/releases?per_page=10) | v0.180.0, v0.179.0, v0.178.3, v0.178.2, v0.178.1 | 2026-12-24T11:52:16Z |
+| [https://api.github.com/repos/irazasyed/telegram-bot-sdk/releases?per_page=10](https://api.github.com/repos/irazasyed/telegram-bot-sdk/releases?per_page=10) | v3.16.0, v3.15.0, v3.14.0, v3.13.0, v3.12.0 | 2026-12-24T11:52:16Z |
+| [https://api.github.com/repos/pengrad/java-telegram-bot-api/releases?per_page=10](https://api.github.com/repos/pengrad/java-telegram-bot-api/releases?per_page=10) | 10.4.1, 10.4.0, 10.3.0, 10.1.0, 10.0.0 | 2026-12-24T11:52:16Z |
+| [https://api.github.com/repos/php-telegram-bot/core/releases?per_page=10](https://api.github.com/repos/php-telegram-bot/core/releases?per_page=10) | 0.86.0, 0.85.1, 0.85.0, 0.84.0, 0.83.1 | 2026-12-24T11:52:16Z |
+| [https://api.github.com/repos/rubenlagus/TelegramBots/releases?per_page=10](https://api.github.com/repos/rubenlagus/TelegramBots/releases?per_page=10) | v10.4.0, v10.3.0, v10.2.1, v10.2.0, v10.1.1 | 2026-12-24T11:52:16Z |
+| [https://api.github.com/repos/teloxide/teloxide/releases?per_page=10](https://api.github.com/repos/teloxide/teloxide/releases?per_page=10) | v0.17.0, v0.16.0, v0.15.0, v0.14.1, v0.14.0 | 2026-12-24T11:52:16Z |
+| [https://api.nuget.org/v3-flatcontainer/telegram.bot/index.json](https://api.nuget.org/v3-flatcontainer/telegram.bot/index.json) | 22.10.5.2, 22.10.5.1, 22.10.5, 22.10.4, 22.10.3.4 | 2026-12-24T11:52:16Z |
+| [https://crates.io/api/v1/crates/teloxide](https://crates.io/api/v1/crates/teloxide) | 0.17.0 | 2026-12-24T11:52:16Z |
+| [https://pypi.org/pypi/Telethon/json](https://pypi.org/pypi/Telethon/json) | 1.46.0 | 2026-12-24T11:52:16Z |
+| [https://pypi.org/pypi/aiogram/json](https://pypi.org/pypi/aiogram/json) | 3.34.0 | 2026-12-24T11:52:16Z |
+| [https://pypi.org/pypi/python-telegram-bot/json](https://pypi.org/pypi/python-telegram-bot/json) | 22.8 | 2026-12-24T11:52:16Z |
+| [https://registry.npmjs.org/grammy/latest](https://registry.npmjs.org/grammy/latest) | 1.48.0 | 2026-12-24T11:52:16Z |
+| [https://registry.npmjs.org/skills/latest](https://registry.npmjs.org/skills/latest) | 1.12.2 | 2026-12-24T11:52:16Z |
+| [https://registry.npmjs.org/telegraf/latest](https://registry.npmjs.org/telegraf/latest) | 4.16.3 | 2026-12-24T11:52:16Z |
+| [https://repo.packagist.org/p2/irazasyed/telegram-bot-sdk.json](https://repo.packagist.org/p2/irazasyed/telegram-bot-sdk.json) | v3.16.0, v3.15.0, v3.14.0, v3.13.0, v3.12.0 | 2026-12-24T11:52:16Z |
 
 ## Coverage and operation
 
