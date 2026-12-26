@@ -1,6 +1,6 @@
 # Upstream observations
 
-Generated from the source check at **2026-12-24T11:52:16Z**.
+Generated from the source check at **2026-12-26T11:13:42Z**.
 
 18 tracked sources; 0 unavailable; 1 changed sources await content review.
 
@@ -10,7 +10,7 @@ Read [the source register](sources.md) for the editorial review and framework ba
 
 | Official feed | Observed versions |
 | --- | --- |
-| [https://registry.npmjs.org/grammy/latest](https://registry.npmjs.org/grammy/latest) | 1.48.0 |
+| [https://registry.npmjs.org/grammy/latest](https://registry.npmjs.org/grammy/latest) | 1.48.1 |
 | [https://registry.npmjs.org/telegraf/latest](https://registry.npmjs.org/telegraf/latest) | 4.16.3 |
 
 ## Changes and availability
